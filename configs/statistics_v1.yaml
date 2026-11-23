@@ -1,0 +1,60 @@
+# MedTrust-AI patient-aware statistics configuration (workstream M3)
+# Owner: Sharmin Akter Badhon (branch sharminakterbadhon)
+# Validation-only development analysis of EXP-DN121-BASE-S42.
+version: "1.0"
+experiment_id: EXP-DN121-BASE-S42
+output_dir: experiments/EXP-DN121-BASE-S42/patient_statistics_v1
+
+inputs:  # read-only; never overwritten
+  manifest: manifests/nih_effusion_vs_nofinding_v1.csv
+  condition_registry: experiments/EXP-DN121-BASE-S42/distribution_shift_protocol_v1/shift_condition_registry.csv
+  calibrated_predictions: experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv
+  temperature_scaling: experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/temperature_scaling.json
+  failure_detection_scores: experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv
+  deterministic_predictions: experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv
+  deterministic_metrics: experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_condition_metrics.csv
+  mc_scores: experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv
+  mc_metrics: experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_metrics.csv
+
+conventions:
+  join_keys: ["Image Index", "condition_id"]   # never row order
+  prediction_threshold: 0.5                    # predicted class = 1 if p >= 0.5
+  clean_condition: clean
+  numeric_tolerance: 1.0e-6                    # derived-quantity identity checks
+  cross_run_tolerance: 1.0e-4                  # clean re-inference vs earlier clean file
+
+error_targets:
+  target_A_fixed_deterministic:
+    column: failure
+    definition: "1 if deterministic temperature-scaled prediction (p >= 0.5) != binary_target"
+    use: "compare uncertainty scores (deterministic vs MC) on identical labels"
+  target_B_each_system_own:
+    deterministic_column: failure
+    mc_column: mc_failure
+    definition: "each system is scored against its own errors; MC prediction = mc_mean_probability >= 0.5"
+    use: "compare whole systems (prediction + uncertainty), exploratory"
+
+uncertainty_scores:   # higher = more uncertain
+  deterministic: confidence_uncertainty        # 1 - max(p, 1-p); monotone in predictive_entropy_nats
+  mc_primary: mc_predictive_entropy_nats
+  mc_exploratory: [mc_probability_variance, mc_mutual_information_nats]
+
+bootstrap:
+  unit: patient                 # cluster bootstrap; all images of a sampled patient kept
+  n_iterations: 2000            # prespecified in Execution Guide v1.1 (M3.3)
+  seed: 42
+  confidence_level: 0.95
+  interval: percentile
+  paired: true                  # identical patient draws for every condition and score
+  degenerate_policy: "replicate excluded from that statistic and counted (n_excluded)"
+
+inference:
+  alpha: 0.05
+  multiplicity: holm
+  confirmatory_family:
+    name: "MC predictive entropy minus deterministic confidence uncertainty, failure-detection AUROC, Target A, all 16 conditions"
+    size: 16
+  note: >
+    Validation outputs were already inspected before this plan was written,
+    so the confirmatory family is declared but NOT prospectively preregistered.
+    All other comparisons are exploratory.
