@@ -1,0 +1,19 @@
+{
+  "unit": "patient",
+  "n_iterations": 2000,
+  "seed": 42,
+  "rng": "numpy.random.default_rng (PCG64)",
+  "confidence_level": 0.95,
+  "interval": "percentile",
+  "n_patients": 1660,
+  "n_images": 3078,
+  "replicate_images_min": 2895,
+  "replicate_images_max": 3260,
+  "replicate_images_mean": 3076.3595,
+  "patient_draws_sha256": "7df47c3a99327d68d1be286e21135cfa9d44d6ef81933d4732ef02b89f647e1b",
+  "degenerate_replicates_total": {
+    "paired_shift_ci": 0,
+    "paired_uncertainty_ci": 0,
+    "paired_system_ci": 0
+  }
+}

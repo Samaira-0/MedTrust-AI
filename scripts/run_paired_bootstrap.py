@@ -123,9 +123,9 @@ def summarize_rows(rows: list[dict], point_a: dict, point_b: dict,
 def add_holm(df: pd.DataFrame, family_cols: list[str]) -> pd.DataFrame:
     df = df.copy()
     df["p_holm_within_family"] = np.nan
-    for _, idx in df.groupby(family_cols, sort=False).groups.items():
-        df.loc[idx, "p_holm_within_family"] = holm_adjust(
-            df.loc[idx, "p_boot_two_sided"].to_numpy())
+    for _, g in df.groupby(family_cols, sort=False):
+        df.loc[g.index, "p_holm_within_family"] = holm_adjust(
+            g["p_boot_two_sided"].to_numpy())
     df["family_size"] = df.groupby(family_cols, sort=False)[
         "p_boot_two_sided"].transform("count")
     return df
