@@ -1,0 +1,41 @@
+{
+  "policy_version": "v1",
+  "source_file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+  "column_mapping": {
+    "image_id": "Image Index",
+    "patient_id": "Patient ID",
+    "y_true": "binary_target",
+    "y_pred": "predicted_class",
+    "uncertainty_score": "predictive_entropy_nats"
+  },
+  "tie_breaking_rule": "accept_if_score_leq_threshold",
+  "n_clean_validation": 3078,
+  "git_sha": "69a618d106bcf71f83c906f59480f0a6cffe3b81",
+  "test_set_accessed": false,
+  "policies": {
+    "cov_90": {
+      "target_clean_coverage": 0.9,
+      "threshold": 0.6643314081464913,
+      "observed_clean_coverage": 0.9002599090318388,
+      "accepted_count": 2771,
+      "rejected_count": 307,
+      "status": "prespecified"
+    },
+    "cov_80": {
+      "target_clean_coverage": 0.8,
+      "threshold": 0.5904096151034823,
+      "observed_clean_coverage": 0.8001949317738791,
+      "accepted_count": 2463,
+      "rejected_count": 615,
+      "status": "prespecified"
+    },
+    "cov_70": {
+      "target_clean_coverage": 0.7,
+      "threshold": 0.4939746011526994,
+      "observed_clean_coverage": 0.7001299545159194,
+      "accepted_count": 2155,
+      "rejected_count": 923,
+      "status": "exploratory"
+    }
+  }
+}
