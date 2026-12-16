@@ -1,0 +1,17 @@
+condition_id,n_images,det_failures,mc_failures,det_wrong_mc_right,det_right_mc_wrong,label_disagreements,label_disagreement_rate
+clean,3078,442,438,6,2,8,0.002599090318
+brightness__mild,3078,447,450,5,8,13,0.004223521767
+brightness__moderate,3078,466,464,4,2,6,0.001949317739
+brightness__severe,3078,479,479,9,9,18,0.005847953216
+contrast__mild,3078,449,446,7,4,11,0.003573749188
+contrast__moderate,3078,461,452,10,1,11,0.003573749188
+contrast__severe,3078,468,467,6,5,11,0.003573749188
+gaussian_noise__mild,3078,481,480,7,6,13,0.004223521767
+gaussian_noise__moderate,3078,594,592,17,15,32,0.01039636127
+gaussian_noise__severe,3078,792,797,20,25,45,0.01461988304
+gaussian_blur__mild,3078,465,467,6,8,14,0.004548408057
+gaussian_blur__moderate,3078,524,522,11,9,20,0.006497725796
+gaussian_blur__severe,3078,897,887,24,14,38,0.01234567901
+resolution_degradation__mild,3078,455,457,5,7,12,0.003898635478
+resolution_degradation__moderate,3078,506,502,8,4,12,0.003898635478
+resolution_degradation__severe,3078,745,749,12,16,28,0.009096816114

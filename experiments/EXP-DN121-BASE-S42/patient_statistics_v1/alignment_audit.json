@@ -1,0 +1,890 @@
+{
+  "analysis": "M3.1 prediction-file inventory and alignment audit",
+  "analysis_version": "1.0",
+  "experiment_id": "EXP-DN121-BASE-S42",
+  "created_at_utc": "2026-11-23T13:53:49.603132+00:00",
+  "git_commit": "aab3febae72cebd8f363731938619a4da93c7641",
+  "git_branch": "sharminakterbadhon",
+  "git_dirty_tracked_files": false,
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "PyYAML": "6.0.4"
+  },
+  "overall_status": "PASS",
+  "checks_total": 86,
+  "checks_failed": 0,
+  "unmatched_or_mismatching_records": 0,
+  "mismatch_csv": null,
+  "mismatch_csv_note": "No mismatching record was found, so no mismatch CSV was written.",
+  "join_keys": [
+    "Image Index",
+    "condition_id"
+  ],
+  "deterministic_and_mc_files_share_row_order": true,
+  "manifest_split_counts_ids_only": {
+    "train": 12384,
+    "test": 3864,
+    "val": 3078
+  },
+  "test_split_handling": "Only Image Index, Patient ID and split were parsed for non-validation rows (to prove zero test overlap); test labels, demographics and images were never read.",
+  "test_samples_accessed": 0,
+  "inventory": [
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "rows": 3078,
+      "columns": [
+        "Image Index",
+        "Patient ID",
+        "split",
+        "binary_target",
+        "raw_logit",
+        "uncalibrated_probability",
+        "temperature",
+        "calibrated_logit",
+        "calibrated_probability"
+      ],
+      "conditions": 1,
+      "unique_images": 3078,
+      "unique_patients": 1660,
+      "positives_per_condition": 1539,
+      "sha256": "67e5cab8337b4f6ad6266a97519cd474cb76902f9f9b8edf5910cc3ac27f6b1b"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "rows": 3078,
+      "columns": [
+        "Image Index",
+        "Patient ID",
+        "split",
+        "binary_target",
+        "raw_logit",
+        "uncalibrated_probability",
+        "temperature",
+        "calibrated_logit",
+        "calibrated_probability",
+        "predicted_class",
+        "correct",
+        "failure",
+        "confidence",
+        "confidence_uncertainty",
+        "predictive_entropy_nats",
+        "predictive_entropy_normalized"
+      ],
+      "conditions": 1,
+      "unique_images": 3078,
+      "unique_patients": 1660,
+      "positives_per_condition": 1539,
+      "sha256": "356ec56b76ca4041171327c644ab01d00c844e32bdb22a3aae5c178a458edfb4"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "rows": 49248,
+      "columns": [
+        "Image Index",
+        "Patient ID",
+        "split",
+        "binary_target",
+        "condition_id",
+        "shift_family",
+        "severity",
+        "raw_logit",
+        "calibrated_logit",
+        "calibrated_probability",
+        "predicted_class",
+        "failure",
+        "confidence_uncertainty",
+        "predictive_entropy_nats"
+      ],
+      "conditions": 16,
+      "unique_images": 3078,
+      "unique_patients": 1660,
+      "positives_per_condition": 1539,
+      "sha256": "8ab4635a77821bf21ae5a6b0adeca0a2efa6915fc7d7e7edc7027b71314d5826"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "rows": 49248,
+      "columns": [
+        "Image Index",
+        "Patient ID",
+        "split",
+        "binary_target",
+        "condition_id",
+        "shift_family",
+        "severity",
+        "mc_mean_probability",
+        "mc_probability_variance",
+        "mc_probability_std",
+        "mc_predictive_entropy_nats",
+        "mc_expected_entropy_nats",
+        "mc_mutual_information_nats",
+        "mc_failure"
+      ],
+      "conditions": 16,
+      "unique_images": 3078,
+      "unique_patients": 1660,
+      "positives_per_condition": 1539,
+      "sha256": "225e74be8c03c457d8209e1e8c8f61cb3cce4c1dc3da01bb718f2a02698f5bd7"
+    }
+  ],
+  "clean_cross_run_consistency": {
+    "calibrated_predictions": {
+      "matched_rows": 3078,
+      "max_abs_diff_raw_logit": 6.450912475530757e-06,
+      "max_abs_diff_calibrated_probability": 1.3486810870877441e-06
+    },
+    "failure_detection_scores": {
+      "matched_rows": 3078,
+      "max_abs_diff_raw_logit": 6.450912475530757e-06,
+      "max_abs_diff_calibrated_probability": 1.3486810871432553e-06,
+      "predicted_class_disagreements": 0,
+      "failure_label_disagreements": 0
+    }
+  },
+  "stored_sha256_verification": [
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/calibration_metrics.json",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/temperature_scaling.json",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_logits.npy",
+      "status": "not_in_repository"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_probabilities.npy",
+      "status": "not_in_repository"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/distribution_shift_protocol_v1/shift_condition_registry.csv",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/distribution_shift_protocol_v1/shift_protocol_v1.json",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/failure_detection_metrics.json",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_confidence_uncertainty.npy",
+      "status": "not_in_repository"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_labels.npy",
+      "status": "not_in_repository"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_predictive_entropy.npy",
+      "status": "not_in_repository"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/selective_prediction_val_v1/selective_prediction_metrics.json",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/selective_prediction_val_v1/val_risk_coverage_curves.csv",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/selective_prediction_val_v1/val_selective_prediction_summary.csv",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/shift_summary_v1/shift_summary.json",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/shift_summary_v1/shift_summary_all_conditions.csv",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/shift_summary_v1/shift_summary_severe_conditions.csv",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/analysis_metadata.json",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_condition_metrics.csv",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/analysis_metadata.json",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_metrics.csv",
+      "status": "ok"
+    },
+    {
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "status": "ok"
+    }
+  ],
+  "stored_metric_reproduction_max_abs_diff": 1.1102230246251565e-16,
+  "checks": [
+    {
+      "check": "manifest_val_rows",
+      "file": "manifest",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "3078 rows"
+    },
+    {
+      "check": "manifest_val_unique_images",
+      "file": "manifest",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "max_five_images_per_patient",
+      "file": "manifest",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max=5"
+    },
+    {
+      "check": "val_patients_disjoint_from_train",
+      "file": "manifest",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "val_patients_disjoint_from_test",
+      "file": "manifest",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "registry_has_16_unique_conditions",
+      "file": "registry",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "16 conditions"
+    },
+    {
+      "check": "no_duplicate_row_keys",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "key=['Image Index']"
+    },
+    {
+      "check": "split_is_val_only",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "zero_test_image_ids",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "image_id_set_equals_manifest_val_per_condition",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "3078 validation images expected"
+    },
+    {
+      "check": "all_rows_match_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "patient_id_matches_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "label_matches_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "no_missing_values",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "range_calibrated_probability",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 1.0]; observed [0.00180041, 0.998935]"
+    },
+    {
+      "check": "calibrated_logit_equals_raw_over_T",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=2.340e-07 tol=1e-06"
+    },
+    {
+      "check": "probability_equals_sigmoid_calibrated_logit",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=5.551e-17 tol=1e-06"
+    },
+    {
+      "check": "temperature_column_constant",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=0.000e+00 tol=1e-12"
+    },
+    {
+      "check": "no_duplicate_row_keys",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "key=['Image Index']"
+    },
+    {
+      "check": "split_is_val_only",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "zero_test_image_ids",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "image_id_set_equals_manifest_val_per_condition",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "3078 validation images expected"
+    },
+    {
+      "check": "all_rows_match_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "patient_id_matches_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "label_matches_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "no_missing_values",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "range_calibrated_probability",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 1.0]; observed [0.00180041, 0.998935]"
+    },
+    {
+      "check": "calibrated_logit_equals_raw_over_T",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=2.340e-07 tol=1e-06"
+    },
+    {
+      "check": "probability_equals_sigmoid_calibrated_logit",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=3.331e-16 tol=1e-06"
+    },
+    {
+      "check": "predicted_class_equals_p_ge_0.5",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "range_failure",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0, 1]; observed [0, 1]"
+    },
+    {
+      "check": "failure_equals_prediction_ne_label",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "correct_equals_1_minus_failure",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "range_confidence_uncertainty",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 0.5]; observed [0.00106498, 0.499883]"
+    },
+    {
+      "check": "confidence_uncertainty_equals_min_p_1mp",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=5.551e-17 tol=1e-06"
+    },
+    {
+      "check": "confidence_equals_max_p_1mp",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=0.000e+00 tol=1e-06"
+    },
+    {
+      "check": "range_predictive_entropy_nats",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 0.6931471805599453]; observed [0.00835401, 0.693147]"
+    },
+    {
+      "check": "entropy_equals_binary_entropy_of_p",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=1.110e-16 tol=1e-06"
+    },
+    {
+      "check": "normalized_entropy_equals_entropy_over_ln2",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=0.000e+00 tol=1e-06"
+    },
+    {
+      "check": "temperature_column_constant",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=0.000e+00 tol=1e-12"
+    },
+    {
+      "check": "no_duplicate_row_keys",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "key=['Image Index', 'condition_id']"
+    },
+    {
+      "check": "split_is_val_only",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "zero_test_image_ids",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "image_id_set_equals_manifest_val_per_condition",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "3078 validation images expected"
+    },
+    {
+      "check": "condition_ids_match_registry",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "observed=16 registry=16"
+    },
+    {
+      "check": "all_rows_match_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "patient_id_matches_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "label_matches_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "no_missing_values",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "range_calibrated_probability",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 1.0]; observed [0.00167389, 0.999269]"
+    },
+    {
+      "check": "calibrated_logit_equals_raw_over_T",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=0.000e+00 tol=1e-06"
+    },
+    {
+      "check": "probability_equals_sigmoid_calibrated_logit",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=2.220e-16 tol=1e-06"
+    },
+    {
+      "check": "predicted_class_equals_p_ge_0.5",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "range_failure",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0, 1]; observed [0, 1]"
+    },
+    {
+      "check": "failure_equals_prediction_ne_label",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "range_confidence_uncertainty",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 0.5]; observed [0.000731483, 0.49999]"
+    },
+    {
+      "check": "confidence_uncertainty_equals_min_p_1mp",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=5.551e-17 tol=1e-06"
+    },
+    {
+      "check": "range_predictive_entropy_nats",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 0.6931471805599453]; observed [0.00601284, 0.693147]"
+    },
+    {
+      "check": "entropy_equals_binary_entropy_of_p",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=1.110e-16 tol=1e-06"
+    },
+    {
+      "check": "shift_family_and_severity_match_registry",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "16 pairs"
+    },
+    {
+      "check": "rows_per_condition_equal_3078",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "no_duplicate_row_keys",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "key=['Image Index', 'condition_id']"
+    },
+    {
+      "check": "split_is_val_only",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "zero_test_image_ids",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "image_id_set_equals_manifest_val_per_condition",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "3078 validation images expected"
+    },
+    {
+      "check": "condition_ids_match_registry",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "observed=16 registry=16"
+    },
+    {
+      "check": "all_rows_match_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "patient_id_matches_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "label_matches_manifest",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "no_missing_values",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "range_mc_mean_probability",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 1.0]; observed [0.00183259, 0.999215]"
+    },
+    {
+      "check": "range_mc_probability_variance",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 0.25]; observed [8.12754e-08, 0.00649992]"
+    },
+    {
+      "check": "range_mc_predictive_entropy_nats",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 0.6931471805599453]; observed [0.00639711, 0.693147]"
+    },
+    {
+      "check": "range_mc_expected_entropy_nats",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 0.6931471805599453]; observed [0.00634657, 0.692315]"
+    },
+    {
+      "check": "range_mc_mutual_information_nats",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "expected [0.0, 0.6931471805599453]; observed [4.48011e-05, 0.0137188]"
+    },
+    {
+      "check": "mc_std_squared_equals_variance",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=8.674e-19 tol=1e-06"
+    },
+    {
+      "check": "mc_entropy_equals_entropy_of_mean_p",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=1.110e-16 tol=1e-06"
+    },
+    {
+      "check": "mc_mi_equals_entropy_minus_expected_entropy",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "max_abs_diff=0.000e+00 tol=1e-06"
+    },
+    {
+      "check": "mc_failure_equals_mc_prediction_ne_label",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "shift_family_and_severity_match_registry",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "16 pairs"
+    },
+    {
+      "check": "rows_per_condition_equal_3078",
+      "file": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": ""
+    },
+    {
+      "check": "deterministic_mc_join_is_1_to_1",
+      "file": "deterministic x mc",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "49248 joined rows"
+    },
+    {
+      "check": "clean_condition_consistent_with_calibrated_predictions",
+      "file": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "{\"matched_rows\": 3078, \"max_abs_diff_raw_logit\": 6.450912475530757e-06, \"max_abs_diff_calibrated_probability\": 1.3486810870877441e-06}"
+    },
+    {
+      "check": "clean_condition_consistent_with_failure_detection_scores",
+      "file": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "{\"matched_rows\": 3078, \"max_abs_diff_raw_logit\": 6.450912475530757e-06, \"max_abs_diff_calibrated_probability\": 1.3486810871432553e-06, \"predicted_class_disagreements\": 0, \"failure_label_disagreements\": 0}"
+    },
+    {
+      "check": "stored_sha256_manifests_match",
+      "file": "*/SHA256SUMS.txt",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "19 ok, 5 listed files are binary .npy artifacts not committed to Git (gitignored), 0 mismatches"
+    },
+    {
+      "check": "stored_deterministic_condition_metrics_reproduced",
+      "file": "shift_condition_metrics.csv",
+      "passed": true,
+      "n_violations": 0,
+      "detail": "256 values; max_abs_diff=1.110e-16 (resolution_degradation__moderate/failure_detection_auroc)"
+    }
+  ],
+  "inputs": {
+    "manifest": {
+      "path": "manifests/nih_effusion_vs_nofinding_v1.csv",
+      "sha256": "09bc7a4eec137bc4845f2b6106cdc67233902cb6985a0dc68b251d2b40a40369"
+    },
+    "condition_registry": {
+      "path": "experiments/EXP-DN121-BASE-S42/distribution_shift_protocol_v1/shift_condition_registry.csv",
+      "sha256": "00ab47e8fceda1a4e8d8b60bce14223f490326b230bb300c528d5ded3a06c586"
+    },
+    "calibrated_predictions": {
+      "path": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "sha256": "67e5cab8337b4f6ad6266a97519cd474cb76902f9f9b8edf5910cc3ac27f6b1b"
+    },
+    "temperature_scaling": {
+      "path": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/temperature_scaling.json",
+      "sha256": "30e6a38231292c3cec9fd93a923ebc9868aba46cf0b11b9323509c3798874770"
+    },
+    "failure_detection_scores": {
+      "path": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "sha256": "356ec56b76ca4041171327c644ab01d00c844e32bdb22a3aae5c178a458edfb4"
+    },
+    "deterministic_predictions": {
+      "path": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "sha256": "8ab4635a77821bf21ae5a6b0adeca0a2efa6915fc7d7e7edc7027b71314d5826"
+    },
+    "deterministic_metrics": {
+      "path": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_condition_metrics.csv",
+      "sha256": "56f7de3b94bfba03eb98796412b14144948de8ee0e7f07ec2f48fc802419eeb4"
+    },
+    "mc_scores": {
+      "path": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "sha256": "225e74be8c03c457d8209e1e8c8f61cb3cce4c1dc3da01bb718f2a02698f5bd7"
+    },
+    "mc_metrics": {
+      "path": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_metrics.csv",
+      "sha256": "6da456aa8f634a3776c154f359785115930db38ab0b3fae287a8b8a5fd7c22ec"
+    }
+  }
+}
