@@ -1,0 +1,10 @@
+case_type,image_id,y_true,y_pred,uncertainty_score,accepted_cov80
+Correctly_Rejected_Error,00027427_015.png,0,1,0.6931471530595866,False
+Correctly_Rejected_Error,00022402_002.png,0,1,0.6931426529128986,False
+Correctly_Rejected_Error,00028846_005.png,1,0,0.6931364904795161,False
+High_Confidence_Silent_Failure,00004517_002.png,0,1,0.0360740466350809,True
+High_Confidence_Silent_Failure,00022599_004.png,0,1,0.0655348318282415,True
+High_Confidence_Silent_Failure,00006315_006.png,1,0,0.0820091117259518,True
+Unnecessary_Rejection_Correct_Pred,00000038_000.png,1,1,0.6931429501254714,False
+Unnecessary_Rejection_Correct_Pred,00020540_003.png,0,0,0.6931313188023351,False
+Unnecessary_Rejection_Correct_Pred,00021321_006.png,1,1,0.6931305821562577,False

@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-12-16T16:06:29.087032+00:00",
+  "git_sha": "69a618d106bcf71f83c906f59480f0a6cffe3b81",
+  "python_version": "3.13.18",
+  "test_set_accessed": false,
+  "config": {
+    "manifest": "manifests/nih_effusion_vs_nofinding_v1.csv"
+  },
+  "sha256_checksums": {
+    "subgroup_metrics.csv": "3786aaf5d6b7a97182387ba35ef8af72d4c14997fd1cf18da70dd86a8584740c"
+  }
+}
