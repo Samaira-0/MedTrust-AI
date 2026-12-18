@@ -1,0 +1,22 @@
+MedTrust-AI ResNet-50 smoke test (M2.3)
+created_at_utc: 2026-12-18T17:19:31.998152+00:00
+mode: real cohort images
+pretrained: True
+device: cpu
+image_root: /content/medtrust_images
+git: {"git_commit": "69a618d106bcf71f83c906f59480f0a6cffe3b81", "git_branch": "HEAD", "git_dirty": true, "git_status_porcelain": ["?? configs/resnet50_baseline_v1.yaml", "?? docs/resnet50_methods.md", "?? scripts/compare_resnet50_densenet121.py", "?? scripts/evaluate_resnet50_shifts.py", "?? scripts/fetch_trainval_images_s3.py", "?? scripts/smoke_test_resnet50.py", "?? scripts/train_resnet50_baseline.py", "?? src/common/", "?? src/evaluation/", "?? src/models/resnet50_binary.py", "?? src/shifts/", "?? tests/"]}
+software: {"python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]", "torch": "2.14.1+cu130", "torchvision": "0.29.1+cu130", "cuda": "13.0", "numpy": "2.4.6", "pandas": "2.2.3", "sklearn": "1.6.1", "scipy": "1.16.3", "Pillow": "13.0.0", "PyYAML": "6.0.5"}
+
+PASS  ResNet config matches DenseNet config except architecture: task/input/training/selection/reproducibility identical; only model.architecture differs
+PASS  Frozen manifest unchanged: 19,326 rows; train/val/test 12,384/3,078/3,864; patient-disjoint; sha256 09bc7a4eec137bc4845f2b6106cdc67233902cb6985a0dc68b251d2b40a40369
+PASS  Class mapping: binary_target 1 = Effusion_present, 0 = No_Finding; logit > 0 -> class 1
+PASS  Test split refused by dataset: CohortDataset raises ValueError for split='test'
+PASS  Subset IDs reproducible: train 16 ids sha256 af15a3b33eecc680..., val 16 ids sha256 da859e1463fc4917...
+PASS  Model output shape and head: input (4,3,224,224) -> logits (4,1); head Dropout(0.2)->Linear(2048,1); 23,510,081 trainable params
+PASS  Data pipeline batch shapes: batch images (8, 3, 224, 224), targets (8, 1), labels [0.0, 1.0]
+PASS  Fixed seed 42 reproducibility (2 training steps x 2 runs): two seeded runs gave identical losses ['0.728896', '0.689070']
+PASS  Validation evaluation path: val AUROC on 16 images (untrained head) = 0.3438; evaluation code runs
+PASS  Frozen shift protocol: 16 conditions (clean + 15) load from frozen JSON/registry; outputs 224x224 L; deterministic
+PASS  Zero test records accessed: 32 distinct images opened, all train/val subset; 0 test images
+
+RESULT: ALL CHECKS PASSED
