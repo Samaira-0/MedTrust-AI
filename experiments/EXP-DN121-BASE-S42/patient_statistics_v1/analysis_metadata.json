@@ -1,0 +1,98 @@
+{
+  "experiment_id": "EXP-DN121-BASE-S42",
+  "analysis": "patient-aware prediction-alignment and paired statistics (workstream M3)",
+  "analysis_version": "1.0",
+  "owner": "Sharmin Akter Badhon (branch sharminakterbadhon)",
+  "split": "validation",
+  "conditions": 16,
+  "validation_images_per_condition": 3078,
+  "validation_patients": 1660,
+  "config": "configs/statistics_v1.yaml",
+  "config_sha256": "930a222dac772513ba49d3648fb31c6422d6f852f28d2a092ac560345409386c",
+  "seed": 42,
+  "bootstrap": {
+    "unit": "patient",
+    "n_iterations": 2000,
+    "seed": 42,
+    "rng": "numpy.random.default_rng (PCG64)",
+    "confidence_level": 0.95,
+    "interval": "percentile",
+    "n_patients": 1660,
+    "n_images": 3078,
+    "replicate_images_min": 2895,
+    "replicate_images_max": 3260,
+    "replicate_images_mean": 3076.3595,
+    "patient_draws_sha256": "7df47c3a99327d68d1be286e21135cfa9d44d6ef81933d4732ef02b89f647e1b",
+    "degenerate_replicates_total": {
+      "paired_shift_ci": 0,
+      "paired_uncertainty_ci": 0,
+      "paired_system_ci": 0
+    }
+  },
+  "code_revision_note": "git_commit is the revision checked out when this manifest was written; the scripts that produced the tables are committed in it.",
+  "git_commit": "aab3febae72cebd8f363731938619a4da93c7641",
+  "git_branch": "sharminakterbadhon",
+  "git_dirty_tracked_files": true,
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "PyYAML": "6.0.4"
+  },
+  "inputs": {
+    "manifest": {
+      "path": "manifests/nih_effusion_vs_nofinding_v1.csv",
+      "sha256": "09bc7a4eec137bc4845f2b6106cdc67233902cb6985a0dc68b251d2b40a40369"
+    },
+    "condition_registry": {
+      "path": "experiments/EXP-DN121-BASE-S42/distribution_shift_protocol_v1/shift_condition_registry.csv",
+      "sha256": "00ab47e8fceda1a4e8d8b60bce14223f490326b230bb300c528d5ded3a06c586"
+    },
+    "calibrated_predictions": {
+      "path": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/val_calibrated_predictions.csv",
+      "sha256": "67e5cab8337b4f6ad6266a97519cd474cb76902f9f9b8edf5910cc3ac27f6b1b"
+    },
+    "temperature_scaling": {
+      "path": "experiments/EXP-DN121-BASE-S42/calibration_temperature_v1/temperature_scaling.json",
+      "sha256": "30e6a38231292c3cec9fd93a923ebc9868aba46cf0b11b9323509c3798874770"
+    },
+    "failure_detection_scores": {
+      "path": "experiments/EXP-DN121-BASE-S42/failure_detection_val_v1/val_failure_detection_scores.csv",
+      "sha256": "356ec56b76ca4041171327c644ab01d00c844e32bdb22a3aae5c178a458edfb4"
+    },
+    "deterministic_predictions": {
+      "path": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_all_predictions.csv",
+      "sha256": "8ab4635a77821bf21ae5a6b0adeca0a2efa6915fc7d7e7edc7027b71314d5826"
+    },
+    "deterministic_metrics": {
+      "path": "experiments/EXP-DN121-BASE-S42/shift_validation_deterministic_v1/shift_condition_metrics.csv",
+      "sha256": "56f7de3b94bfba03eb98796412b14144948de8ee0e7f07ec2f48fc802419eeb4"
+    },
+    "mc_scores": {
+      "path": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_scores.csv",
+      "sha256": "225e74be8c03c457d8209e1e8c8f61cb3cce4c1dc3da01bb718f2a02698f5bd7"
+    },
+    "mc_metrics": {
+      "path": "experiments/EXP-DN121-BASE-S42/shift_validation_mc_dropout_v1/shift_mc_dropout_metrics.csv",
+      "sha256": "6da456aa8f634a3776c154f359785115930db38ab0b3fae287a8b8a5fd7c22ec"
+    }
+  },
+  "outputs": {
+    "alignment_audit.json": "M3.1 inventory and alignment audit",
+    "corrected_score_table.csv": "M3.2 metrics per condition x score x target",
+    "stored_mc_metric_target_check.csv": "M3.2 which target reproduces each stored MC metric",
+    "target_disagreement_by_condition.csv": "M3.2 deterministic vs MC failure-label disagreement counts",
+    "aligned_error_targets.csv": "M3.2 shared input contract: both targets and all scores per row",
+    "paired_shift_ci.csv": "M3.4 paired clean-vs-shift effects with 95% CIs",
+    "paired_uncertainty_ci.csv": "M3.5 paired MC-vs-deterministic score comparison (Target A)",
+    "paired_system_ci.csv": "M3.5 exploratory system comparison (Target B, own errors)",
+    "bootstrap_run_info.json": "M3.3 bootstrap settings and replicate stats"
+  },
+  "preregistration": "Validation outputs were already inspected before this plan was written, so the confirmatory family is declared but NOT prospectively preregistered. All other comparisons are exploratory.",
+  "model_inference_rerun": false,
+  "original_outputs_modified": false,
+  "test_samples_accessed": 0
+}
